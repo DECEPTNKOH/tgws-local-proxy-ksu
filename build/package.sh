@@ -15,23 +15,21 @@ if [ ! -s tgws ]; then
   exit 1
 fi
 
-chmod 700 tgws
+# Список обязательных файлов
+required="module.prop skip_mount action.sh key.sh common.sh control.sh customize.sh service.sh uninstall.sh webroot/index.html webroot/style.css webroot/app.js LICENSE LICENSE-FLOWSEAL"
 
+for f in $required; do
+  if [ ! -f "$f" ]; then
+    echo "Missing required file: $f" >&2
+    exit 1
+  fi
+done
+
+chmod 700 tgws
 rm -f "$MODULE" "$SOURCE"
 
-zip -q -X "$MODULE" \
-  module.prop skip_mount action.sh key.sh common.sh control.sh customize.sh service.sh uninstall.sh \
-  webroot/index.html webroot/style.css webroot/app.js \
-  LICENSE LICENSE-FLOWSEAL \
-  tgws
-
-zip -q -X "$SOURCE" \
-  module.prop skip_mount action.sh key.sh common.sh control.sh customize.sh service.sh uninstall.sh \
-  webroot/index.html webroot/style.css webroot/app.js \
-  LICENSE LICENSE-FLOWSEAL \
-  README.md BUILD_INFO.md \
-  build/build-native.sh build/package.sh \
-  source/native/Cargo.toml source/native/Cargo.lock source/native/LICENSE \
-  source/native/src/*.rs
+zip -q -X "$MODULE" $required tgws
+zip -q -X "$SOURCE" $required README.md BUILD_INFO.md build/build-native.sh build/package.sh \
+  source/native/Cargo.toml source/native/Cargo.lock source/native/LICENSE source/native/src/*.rs
 
 echo "Wrote $MODULE and $SOURCE"
