@@ -1,0 +1,6 @@
+id=tgws_local_proxy
+name=TG WS Local Proxy
+version=0.3.8
+versionCode=12
+author=Local KernelSU module
+description=Minimal local MTProto to WebSocket proxy for KernelSU. arm64 only.

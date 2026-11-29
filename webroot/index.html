@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>TG WS Proxy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>TG WS Proxy</h1></header>
+    <section class="card" aria-live="polite">
+      <div class="status-line"><span class="dot" id="status-dot"></span><span id="status-label">Проверка…</span></div>
+      <p id="status-detail">Проверяем локальный процесс и порт.</p>
+      <div class="actions">
+        <button id="toggle" class="primary" disabled>Запустить</button>
+        <button id="connect" class="secondary" disabled>Открыть Telegram</button>
+      </div>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <details class="card advanced">
+      <summary>Подробнее</summary>
+      <button id="copy" class="secondary copy-key" disabled>Скопировать ссылку</button>
+      <textarea id="secret" readonly hidden spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Ссылка для ручного копирования"></textarea>
+      <dl>
+        <div><dt>Супервизор</dt><dd id="diag-supervisor">—</dd></div>
+        <div><dt>Прокси</dt><dd id="diag-daemon">—</dd></div>
+        <div><dt>Локальный порт</dt><dd id="diag-listener">—</dd></div>
+        <div><dt>Модуль</dt><dd id="diag-lifecycle">—</dd></div>
+      </dl>
+      <div class="actions compact-actions">
+        <button id="refresh" class="secondary" disabled>Обновить</button>
+        <button id="diagnostics" class="secondary" disabled>Скопировать отчёт</button>
+      </div>
+      <textarea id="report" readonly hidden aria-label="Диагностический отчёт"></textarea>
+    </details>
+  </main>
+</body>
+</html>
