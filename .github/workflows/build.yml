@@ -6,6 +6,9 @@ on:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,8 +39,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            *-arm64.zip
-            *-source.zip
+            ../*-arm64.zip
+            ../*-source.zip
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
