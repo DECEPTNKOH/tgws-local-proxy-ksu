@@ -14,7 +14,7 @@ stop_requested && exit 0
 
 prepare_runtime || exit 1
 exec 9>>"$RUNDIR/supervisor.lock"
-"\( MODDIR/tgws" lock-fd 9 9>&9 || exit " \)?"
+"$MODDIR/tgws" lock-fd 9 9>&9 || exit "$?"
 stop_requested && exit 0
 daemon_alive && exit 0
 
