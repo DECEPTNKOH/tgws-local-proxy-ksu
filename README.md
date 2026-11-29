@@ -37,3 +37,18 @@ export ANDROID_NDK_ROOT=/path/to/android-ndk
 Портированные части из Flowseal/tg-ws-proxy — MIT
 Автор
 Локальный модуль KernelSU, оптимизированный под OnePlus 15 / ColorOS 17.
+
+## Диагностика
+
+Логи пишутся в logcat с тегом `TgWsProxy`:
+
+```sh
+logcat -s TgWsProxy
+Или только последние строки:
+logcat -d -s TgWsProxy | tail -50
+Статус и подробный отчёт:
+/data/adb/modules/tgws_local_proxy/control.sh status
+/data/adb/modules/tgws_local_proxy/control.sh diagnostics
+При падении нативного процесса супервизор перезапускает его с экспоненциальной задержкой (от 2 до 30 секунд).
+Обновления
+Файл update.json в корне репозитория позволяет KernelSU Manager предлагать обновления автоматически.
