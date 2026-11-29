@@ -1,1 +1,0 @@
-{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":["aes","base64","byteorder","ctr","hex","hmac","once_cell","parking_lot","rand","reqwest","rustls","rustls_pki_types","serde","sha2","socket2","tokio_rustls","webpki_roots"]}
