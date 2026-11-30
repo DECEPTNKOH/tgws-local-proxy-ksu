@@ -44,7 +44,7 @@ pub const RESERVED_FIRST_BYTE: u8 = 0xEF;
 pub const BRIDGE_READ_TIMEOUT: Duration = Duration::from_secs(120);
 pub const BRIDGE_PING_INTERVAL: Duration = Duration::from_secs(30);
 pub const WS_WRITE_TIMEOUT: Duration = Duration::from_secs(5);
-pub const WS_CONTROL_TIMEOUT: Duration = Duration::from_secs(1);
+pub const WS_CONTROL_TIMEOUT: Duration = Duration::from_secs(2);
 pub const WS_BRIDGE_CHUNK_SIZE: usize = 64 * 1024;
 pub const POOLED_FRAME_CAP: usize = WS_BRIDGE_CHUNK_SIZE + 32;
 
@@ -53,7 +53,7 @@ pub const WS_POOL_REUSE_MAX_AGE: f64 = 120.0;
 pub const WS_POOL_CHECK_INTERVAL: f64 = 5.0;
 pub const WS_POOL_REFILL_BACKOFF_INITIAL: f64 = 1.0;
 pub const WS_POOL_REFILL_BACKOFF_MAX: f64 = 3600.0;
-pub const WS_POOL_CONNECT_TIMEOUT: f64 = 2.0;
+pub const WS_POOL_CONNECT_TIMEOUT: f64 = 8.0;
 pub const WS_POOL_FRONTING_TIMEOUT: f64 = 7.0;
 pub const FRONTING_SNI: &str = "sprinthost.ru";
 
@@ -71,10 +71,10 @@ pub const CFPROXY_ACTIVE_FILE_NAME: &str = "cfproxy-active-domain.txt";
 // Оригинал обновляет пул раз в час (3600с) фоновым потоком.
 pub const CFPROXY_REFRESH_INTERVAL: Duration = Duration::from_secs(3600);
 pub const CFPROXY_MIN_VALID_DOMAINS: usize = 3;
-pub const CFPROXY_DIAL_PHASE_TIMEOUT: Duration = Duration::from_millis(800);
+pub const CFPROXY_DIAL_PHASE_TIMEOUT: Duration = Duration::from_secs(4);
 pub const CFPROXY_FALLBACK_PARALLEL: usize = 2;
-pub const CFPROXY_429_COOLDOWN: Duration = Duration::from_secs(15);
-pub const CFPROXY_429_MAX_COOLDOWN: Duration = Duration::from_secs(60);
+pub const CFPROXY_429_COOLDOWN: Duration = Duration::from_secs(45);
+pub const CFPROXY_429_MAX_COOLDOWN: Duration = Duration::from_secs(300);
 pub const CFPROXY_GLOBAL_PARALLEL: usize = 4;
 
 pub static RECV_BUF: AtomicI32 = AtomicI32::new(DEFAULT_RECV_BUF as i32);

@@ -1,6 +1,6 @@
 {
-  "version": "0.3.9",
-  "versionCode": 13,
-  "zipUrl": "https://github.com/DECEPTNKOH/tgws-local-proxy-ksu/releases/latest/download/TG-WS-Local-Proxy-KSU-0.3.9-arm64.zip",
-  "changelog": "https://github.com/DECEPTNKOH/tgws-local-proxy-ksu/releases/latest"
+  "version": "0.3.10",
+  "versionCode": 14,
+  "zipUrl": "https://github.com/DECEPTNKOH/tgws-local-proxy-ksu/releases/download/v0.3.10/TG-WS-Local-Proxy-KSU-0.3.10-arm64.zip",
+  "changelog": "https://raw.githubusercontent.com/DECEPTNKOH/tgws-local-proxy-ksu/v0.3.10/CHANGELOG.md"
 }

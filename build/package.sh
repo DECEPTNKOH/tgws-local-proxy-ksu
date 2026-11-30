@@ -29,7 +29,7 @@ chmod 700 tgws
 rm -f "$MODULE" "$SOURCE"
 
 zip -q -X "$MODULE" $required tgws
-zip -q -X "$SOURCE" $required README.md BUILD_INFO.md build/build-native.sh build/package.sh \
+zip -q -X "$SOURCE" $required README.md BUILD_INFO.md CHANGELOG.md update.json .gitignore .github/workflows/build.yml build/build-native.sh build/package.sh \
   source/native/Cargo.toml source/native/Cargo.lock source/native/LICENSE source/native/src/*.rs
 
 echo "Wrote $MODULE and $SOURCE"

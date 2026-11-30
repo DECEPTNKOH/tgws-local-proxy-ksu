@@ -1,7 +1,7 @@
 id=tgws_local_proxy
 name=TG WS Local Proxy
-version=0.3.9
-versionCode=13
+version=0.3.10
+versionCode=14
 author=DECEPTNKOH
 description=Локальный MTProto → WebSocket прокси для Telegram (KernelSU, arm64). Оптимизирован под OnePlus 15 / ColorOS 17.
 updateJson=https://raw.githubusercontent.com/DECEPTNKOH/tgws-local-proxy-ksu/main/update.json

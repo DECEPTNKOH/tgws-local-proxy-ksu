@@ -1,7 +1,6 @@
 # Rust
 /source/native/target/
 **/*.rs.bk
-Cargo.lock
 
 # Build artifacts
 *.zip

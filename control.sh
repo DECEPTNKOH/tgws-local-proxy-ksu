@@ -126,12 +126,12 @@ stop_proxy() {
   if supervisor_alive; then
     spid=$(read_pid "$RUNDIR/supervisor.pid") || fail 'Supervisor identity unavailable.'
     saved=$(cat "$RUNDIR/supervisor.start" 2>/dev/null)
-    [ -n "$saved" ] && [ "\( saved" = " \)(proc_start "$spid")" ] || fail 'Supervisor identity changed.'
+    [ -n "$saved" ] && [ "$saved" = "$(proc_start "$spid")" ] || fail 'Supervisor identity changed.'
     kill -TERM "$spid" 2>/dev/null || fail 'Cannot signal supervisor.'
   elif daemon_alive; then
     dpid=$(read_pid "$RUNDIR/daemon.pid") || fail 'Daemon identity unavailable.'
     saved=$(cat "$RUNDIR/daemon.start" 2>/dev/null)
-    [ -n "$saved" ] && [ "\( saved" = " \)(proc_start "$dpid")" ] || fail 'Daemon identity changed.'
+    [ -n "$saved" ] && [ "$saved" = "$(proc_start "$dpid")" ] || fail 'Daemon identity changed.'
     [ "$(readlink "/proc/$dpid/exe" 2>/dev/null)" = "$MODDIR/tgws" ] || fail 'Daemon identity changed.'
     kill -TERM "$dpid" 2>/dev/null || fail 'Cannot signal daemon.'
   fi

@@ -31,16 +31,27 @@ jobs:
           ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
           ANDROID_NDK_HOST_TAG: linux-x86_64
         run: |
+          for script in ./*.sh build/*.sh; do sh -n "$script"; done
+          cargo test --locked --manifest-path source/native/Cargo.toml
           ./build/build-native.sh
           ./build/package.sh
+          mkdir -p dist
+          version=$(sed -n 's/^version=//p' module.prop)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          for kind in arm64 source; do
+            archive="TG-WS-Local-Proxy-KSU-$version-$kind.zip"
+            unzip -tq "../$archive"
+            mv "../$archive" dist/
+          done
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            ../*-arm64.zip
-            ../*-source.zip
+            dist/*-arm64.zip
+            dist/*-source.zip
+          fail_on_unmatched_files: true
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

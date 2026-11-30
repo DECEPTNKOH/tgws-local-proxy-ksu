@@ -21,8 +21,8 @@ daemon_alive && exit 0
 CHILD=''
 CHILD_START=''
 STOPPING=0
-SELF_START=$(proc_start "\[ ") || exit 1
-atomic "$RUNDIR/supervisor.pid" " \]" || exit 1
+SELF_START=$(proc_start "$$") || exit 1
+atomic "$RUNDIR/supervisor.pid" "$$" || exit 1
 atomic "$RUNDIR/supervisor.start" "$SELF_START" || exit 1
 
 log_event() {
@@ -103,7 +103,7 @@ while [ "$STOPPING" -eq 0 ]; do
     98) atomic "$RUNDIR/start.error" port_busy; break ;;
   esac
   finished=$(monotonic_seconds) || finished=''
-  if [ -n "$started" ] && [ -n "\( finished" ] && [ " \)((finished - started))" -ge 60 ]; then
+  if [ -n "$started" ] && [ -n "$finished" ] && [ "$((finished - started))" -ge 60 ]; then
     BACKOFF=2
   fi
   log_event "Native runtime exited; retry in ${BACKOFF}s."

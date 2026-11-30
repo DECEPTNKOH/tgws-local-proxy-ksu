@@ -7,7 +7,7 @@
 - Target: `aarch64-linux-android`, API 24, 16 KiB ELF segment alignment
 - Compiler: Rust `1.100.1`, Android NDK `r27c` (`27.2.12479018`)
 - Native release profile: upstream Cargo release profile (`opt-level=z`, LTO, one codegen unit, panic abort, stripped)
-- Module revision: `0.3.8`. On-demand CF phase, handoff and first WS payload diagnostics.
+- Module revision: `0.3.10`. Native source matches 0.3.8. On-demand CF phase, handoff and first WS payload diagnostics.
 - Local native changes: Tokio runtime workers reduced from four to two; Worker pool refill and failure cooldown ported; CF connects retry over plain WebSocket after a TLS timeout; FakeTLS mirrors cipher/key-share shape, uses compact TLS records, and rejects duplicate ClientHello values using an 8,192-entry cache; the executable limits pool size to one and uses system-managed WS socket buffers.
-- `tgws` SHA-256: `9b2219b74b505559bf625402becfc491795a01fe9c6a4a7f6d16eafb642d4db1`
+- Reference 0.3.8 native SHA-256: `9b2219b74b505559bf625402becfc491795a01fe9c6a4a7f6d16eafb642d4db1`
 - Device acceptance: not performed; requires OnePlus 15 / exact ColorOS 17 and KernelSU build.

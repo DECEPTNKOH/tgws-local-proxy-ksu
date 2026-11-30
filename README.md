@@ -7,10 +7,9 @@
 ## Возможности
 
 - Слушает только `127.0.0.1:1443`
-- Маршрут через Cloudflare Workers (`cf-ws`) с fallback на TCP
+- Маршрут через Cloudflare (`cf-ws`) с fallback на TCP
 - Автоматическое переподключение при смене сети
 - WebUI: старт/стоп, подключение Telegram, диагностика
-- Уменьшенные таймауты для более быстрого cold-start
 - Нет APK, нет Zygisk, нет лишних разрешений
 
 ## Установка
@@ -26,13 +25,23 @@
 logcat -s TgWsProxy
 /data/adb/modules/tgws_local_proxy/control.sh status
 /data/adb/modules/tgws_local_proxy/control.sh diagnostics
+```
+
 Супервизор перезапускает процесс с экспоненциальной задержкой (2–30 с).
 Флаг manual.stop сохраняется после перезагрузки — прокси не поднимется сам, пока не нажмёшь «Старт» в WebUI.
-Обновления
+
+## Обновления
+
 update.json + updateJson в module.prop позволяют KernelSU предлагать обновления.
-Сборка
+
+## Сборка
+
+```sh
 export ANDROID_NDK_ROOT=/path/to/ndk
 ./build/build-native.sh
 ./build/package.sh
-Лицензия
+```
+
+## Лицензия
+
 GPLv3 (модуль и Android-порт) + MIT (части из Flowseal/tg-ws-proxy).
